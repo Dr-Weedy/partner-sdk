@@ -1,0 +1,116 @@
+# API reference
+
+Base address: `https://dr-weedy.com/partner/v1/`. Every address ends with a slash. Requests and answers are JSON, dates are UTC,
+money is a string with two decimals in US dollars.
+
+| What | PHP | Node.js | Request |
+|---|---|---|---|
+| Form, ready HTML | `embed($params)` | `embed(params)` | — |
+| Form address | `createSession($params)` | `createSession(params)` | `POST sessions/` |
+| One order | `getOrder($id)` | `getOrder(id)` | `GET orders/{id}/` |
+| Orders | `findOrders($filter)` | `findOrders(filter)` | `GET orders/` |
+| Locations, states, prices | `locations()` | `locations()` | `GET locations/` |
+| Check the key | `ping()` | `ping()` | `GET ping/` |
+| Connect a webhook | `connectWebhook($url)` | `connectWebhook(url)` | `PUT webhook/` |
+| Webhook now | `getWebhook()` | `getWebhook()` | `GET webhook/` |
+| Test the webhook | `testWebhook()` | `testWebhook()` | `POST webhook/test/` |
+| Disconnect it | `disconnectWebhook()` | `disconnectWebhook()` | `DELETE webhook/` |
+| Move a test order | `setTestStatus($id, $status)` | `setTestStatus(id, status)` | `POST orders/{id}/test-status/` |
+
+A key works only with its own mode: a test key never sees live orders.
+
+## Form address
+
+| Field | | |
+|---|---|---|
+| `customer_ref` | required | Your id of the customer, up to 100 characters without spaces |
+| `order_ref` | recommended | Your id of the order. While it is not paid, a new address continues the same order |
+| `location` | with several locations | Id from `locations()` |
+| `state` | with forms for several states | Two letters: `IL` |
+| `customer` | | `first_name`, `last_name`, `email`, `phone` (US), `date_of_birth` (`YYYY-MM-DD`, 18 or older) |
+
+The answer, `session`:
+
+```json
+{
+  "url": "https://dr-weedy.com/...",
+  "expires_at": "2026-12-17T18:30:00Z",
+  "mode": "test",
+  "location": 54729,
+  "state": "IL",
+  "price": "60.00",
+  "order_id": null
+}
+```
+
+`order_id` is set when the address continues an earlier order.
+
+## Order
+
+```json
+{
+  "id": "ord_b1a6eb53b4444c21448315d8",
+  "mode": "live",
+  "status": "doctor_review",
+  "paid": true,
+  "amount": "60.00",
+  "currency": "USD",
+  "customer_ref": "user-42",
+  "order_ref": "cart-1001",
+  "location": 54729,
+  "created_at": "2026-12-17T18:14:29Z",
+  "paid_at": "2026-12-17T18:16:02Z",
+  "updated_at": "2026-12-17T18:20:11Z"
+}
+```
+
+The [statuses](webhooks.md#statuses) are the same as in the webhooks. Medical data and the doctor's reasons are never shared.
+
+`findOrders` takes `customer_ref`, `order_ref`, `limit` (20 by default, up to 100) and `after`: the id of the last order of the
+previous page. It returns `{"orders": [...], "has_more": false}`, newest first.
+
+## The form on the page
+
+`embed()` prints the form and its script. To place it from your own JavaScript, pass `session.url` to the page:
+
+```html
+<div id="card"></div>
+<script src="https://dr-weedy.com/partner/v1/embed.js"></script>
+<script>
+  const form = DrWeedy.mount('#card', {
+    url: sessionUrl,
+    onPaid: (order) => { /* paid, the form is closed */ },
+    onExpired: () => { /* get a new address from your server */ }
+  });
+  // form.close() removes it
+</script>
+```
+
+| Option | Event on the element, bubbles | When |
+|---|---|---|
+| `onReady` | `drweedy:ready` | The form or its next page is shown |
+| `onStep` | `drweedy:step` | The customer moved to another step |
+| `onPaid` | `drweedy:paid` | Paid. The form is already closed, `event.detail` is the order |
+| `onFinish` | `drweedy:finish` | Finished, paid or not: also sent when your price is paid by you and not by the customer |
+| `onExpired` | `drweedy:expired` | The address is used up or older than 30 minutes |
+
+The form takes the width of its container and sets its own height. If your site sends a `Content-Security-Policy`, allow
+`https://dr-weedy.com` in `frame-src` and `script-src`.
+
+## Requests without the SDK
+
+The key has two parts separated by a dot: `key_id.secret`. Send with every request:
+
+| Header | Value |
+|---|---|
+| `DrWeedy-Key` | `key_id` |
+| `DrWeedy-Timestamp` | Unix time in seconds, at most 5 minutes off |
+| `DrWeedy-Signature` | hex HMAC-SHA256 with the secret of `request.{timestamp}.{METHOD}.{path}.{sha256 of the body in hex}` |
+| `User-Agent` | Any, for example the name of your site: requests without it are blocked |
+| `Idempotency-Key` | For `POST`: any unique string. A repeat with the same one gets the first answer for 24 hours |
+
+`path` starts with `/partner/v1/` and includes the query string. The SHA-256 of an empty body is used when there is none.
+
+Limit: 120 requests a minute for a key. The answer `429` has a `Retry-After` header. Every day our service is closed for about 3
+minutes and answers `503`. The SDK repeats short failures by itself; after three attempts you get an exception, so show the
+customer a "try again later" message.

@@ -1,0 +1,124 @@
+# Dr. Weedy Partner SDK
+
+Put the Dr. Weedy medical card application on your own site. The customer fills in the form and pays without leaving your
+page; you get the order status by webhook.
+
+PHP 7.4+ and Node.js 16.17+, no dependencies.
+
+## How it works
+
+1. Your server asks for a form address and prints the form in your page: one call, `embed()`.
+2. The customer fills in the form and pays Dr. Weedy inside it.
+3. The form closes itself. Your page gets the `drweedy:paid` event, your server gets the `order.paid` webhook.
+4. A doctor reviews the application. Every new status comes to the webhook.
+
+## Quick start
+
+### 1. Get a key
+
+In your Dr. Weedy master account open **Developers**, create a **test key** and add the domain of your site. Keep the key on
+the server, for example in the `DR_WEEDY_KEY` environment variable. A test key makes no real orders and charges no cards.
+
+### 2. Install
+
+| PHP | Node.js |
+|---|---|
+| `composer require dr-weedy/partner-sdk` | `npm install @dr-weedy/partner-sdk` |
+
+PHP without Composer: copy this repository and `require 'partner-sdk/php/autoload.php';`
+
+### 3. Show the form
+
+PHP:
+
+```php
+$drWeedy = new \DrWeedy\Client(getenv('DR_WEEDY_KEY'));
+
+echo $drWeedy->embed([
+    'customer_ref' => 'user-42',
+]);
+```
+
+Node.js:
+
+```js
+const DrWeedy = require('@dr-weedy/partner-sdk');
+const drWeedy = new DrWeedy(process.env.DR_WEEDY_KEY);
+
+const html = await drWeedy.embed({ customer_ref: 'user-42' });
+```
+
+`customer_ref` is your own id of the customer. Do not put an email or a name there.
+
+Call `embed()` every time the page is shown: the form address opens once and lives for 30 minutes.
+
+### 4. Connect the webhook
+
+PHP, `webhook.php`:
+
+```php
+$drWeedy->handleWebhook(function (array $event) {
+    // save $event['order']['status'] for $event['order']['customer_ref']
+});
+```
+
+Node.js (in Express, add the route before `express.json()`):
+
+```js
+app.post('/dr-weedy-webhook', drWeedy.webhookHandler(async (event) => {
+  // save event.order.status for event.order.customer_ref
+}));
+```
+
+Then enter the address in **Developers → Webhook** and press **Test and save**, or call
+`$drWeedy->connectWebhook('https://your-site.com/webhook.php')`. We call your address, check the answer, and save it only if
+everything works.
+
+### 5. Try it and go live
+
+Open your page, fill in the form and choose **Successful payment**. Check that the order is in your database. Then create a
+live key, put it in place of the test one and connect the webhook for the live mode: the two modes have separate webhooks.
+
+## Useful options
+
+```php
+$drWeedy->embed([
+    'customer_ref' => 'user-42',
+    'order_ref'    => 'cart-1001',   // your order id: reopening the page continues the same order
+    'location'     => 54729,         // needed when your account has several locations
+    'state'        => 'IL',          // needed when the location has forms for several states
+    'customer'     => [              // filled in and closed for editing; send what you have
+        'first_name'    => 'Emily',
+        'last_name'     => 'Carter',
+        'email'         => 'emily@example.com',
+        'phone'         => '+1 312 555 0101',
+        'date_of_birth' => '1990-04-12',
+    ],
+]);
+```
+
+Send `order_ref` whenever you can. Without it, a customer who reloads the page before paying starts a new order.
+
+React to the payment on your page:
+
+```js
+document.addEventListener('drweedy:paid', (event) => {
+  // event.detail is the order: id, amount, customer_ref, order_ref…
+  location.href = '/thank-you';
+});
+```
+
+This event is for the customer's eyes only. Mark the order as paid from the webhook: a browser can be tampered with.
+
+Check the statuses at any time:
+
+```php
+$orders = $drWeedy->findOrders(['customer_ref' => 'user-42'])['orders'];
+```
+
+## More
+
+- [API reference](docs/api.md): all methods, the page events, requests without the SDK
+- [Webhooks](docs/webhooks.md): events, statuses, retries, checking the signature yourself
+- [Errors](docs/errors.md): what each code means and what to do
+- Working examples: [PHP](examples/php), [Node.js](examples/node)

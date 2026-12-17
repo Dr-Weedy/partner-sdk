@@ -1,0 +1,20 @@
+{
+    "name": "dr-weedy/partner-sdk",
+    "description": "Dr. Weedy Partner API: the medical card order form on your site, orders and webhooks",
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://github.com/Dr-Weedy/partner-sdk",
+    "require": {
+        "php": ">=7.4",
+        "ext-curl": "*",
+        "ext-json": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "DrWeedy\\": "php/src/"
+        }
+    },
+    "scripts": {
+        "test": "php php/tests/run.php"
+    }
+}
