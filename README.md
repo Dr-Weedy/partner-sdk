@@ -76,7 +76,9 @@ everything works.
 
 ### 5. Try it and go live
 
-Open your page, fill in the form and choose **Successful payment**. Check that the order is in your database. Then create a
+Open your page and fill in the form. In the test mode the payment page looks like the live one, but the card goes nowhere:
+pay with **4111 1111 1111 1111** for a successful payment or **4000 0000 0000 0002** for a declined one, any future date and
+any CVV. Check that the order is in your database. Then create a
 live key, put it in place of the test one and connect the webhook for the live mode: the two modes have separate webhooks.
 
 ## Useful options
