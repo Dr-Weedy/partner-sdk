@@ -34,6 +34,7 @@ The answer, `session`:
 ```json
 {
   "url": "https://dr-weedy.com/...",
+  "embed_url": "https://dr-weedy.com/partner/v1/embed.js?v=3f9c1a2b7d4e",
   "expires_at": "2026-12-17T18:30:00Z",
   "mode": "test",
   "location": 54729,
@@ -44,6 +45,10 @@ The answer, `session`:
 ```
 
 `order_id` is set when the address continues an earlier order.
+
+`embed_url` is the script that shows the form, with its current version in the address. Use it as it is, each time: the API
+version you have chosen stays, while our fixes of the script reach your customers at once — a new file gets a new address,
+so no browser keeps the old one. The address without `?v=` keeps working, but browsers may hold it for a few minutes.
 
 ## Order
 
@@ -71,11 +76,12 @@ previous page. It returns `{"orders": [...], "has_more": false}`, newest first.
 
 ## The form on the page
 
-`embed()` prints the form and its script. To place it from your own JavaScript, pass `session.url` to the page:
+`embed()` prints the form and its script. To place it from your own JavaScript, pass `session.url` and `session.embed_url`
+to the page:
 
 ```html
 <div id="card"></div>
-<script src="https://dr-weedy.com/partner/v1/embed.js"></script>
+<script src="<?= htmlspecialchars($session['embed_url']) ?>"></script>
 <script>
   const form = DrWeedy.mount('#card', {
     url: sessionUrl,

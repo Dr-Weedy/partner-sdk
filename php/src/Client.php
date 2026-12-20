@@ -54,7 +54,7 @@ class Client
     {
         $session = $this->createSession($params);
         return '<div data-drweedy-url="' . htmlspecialchars($session['url'], ENT_QUOTES) . '"></div>'
-            . '<script src="' . htmlspecialchars($this->baseUrl, ENT_QUOTES) . '/partner/v1/embed.js" async></script>';
+            . '<script src="' . htmlspecialchars($session['embed_url'] ?? $this->baseUrl . '/partner/v1/embed.js', ENT_QUOTES) . '" async></script>';
     }
 
     /**

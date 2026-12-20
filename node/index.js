@@ -69,7 +69,7 @@ class DrWeedy {
   async embed(params) {
     const session = await this.createSession(params);
     return `<div data-drweedy-url="${escapeHtml(session.url)}"></div>`
-      + `<script src="${escapeHtml(this.baseUrl)}/partner/v1/embed.js" async></script>`;
+      + `<script src="${escapeHtml(session.embed_url || `${this.baseUrl}/partner/v1/embed.js`)}" async></script>`;
   }
 
   /** One-time address of the form. It opens once, within 30 minutes: create it when the page is shown, do not store it. */
