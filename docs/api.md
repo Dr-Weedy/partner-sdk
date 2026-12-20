@@ -93,6 +93,7 @@ previous page. It returns `{"orders": [...], "has_more": false}`, newest first.
 | `onPaid` | `drweedy:paid` | Paid. The form is already closed, `event.detail` is the order |
 | `onFinish` | `drweedy:finish` | Finished, paid or not: also sent when your price is paid by you and not by the customer |
 | `onExpired` | `drweedy:expired` | The address is used up or older than 30 minutes |
+| `onError` | `drweedy:error` | The form has not answered for 20 seconds, `{reason: 'no_answer'}`: the browser or a blocker did not let it in, or your site is not in your list of domains. Show the customer another way to order. We are told about it too |
 
 If your page has a fixed header, pass its height as `offsetTop` (a number, or a function that returns it): the form keeps
 its floating order card, its windows and its scrolling clear of the header. Without your own script, put it on the element:
