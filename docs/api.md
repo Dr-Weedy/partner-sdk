@@ -48,7 +48,7 @@ The answer, `session`:
 
 `embed_url` is the script that shows the form, with its current version in the address. Use it as it is, each time: the API
 version you have chosen stays, while our fixes of the script reach your customers at once — a new file gets a new address,
-so no browser keeps the old one. The address without `?v=` keeps working, but browsers may hold it for a few minutes.
+so no browser keeps the old one.
 
 ## Order
 
