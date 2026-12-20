@@ -95,6 +95,9 @@ $drWeedy->embed([
         'email'         => 'emily@example.com',
         'phone'         => '+1 312 555 0101',
         'date_of_birth' => '1990-04-12',
+        'address'       => '1308 W North Ave',
+        'city'          => 'Chicago',
+        'zip'           => '60642',
     ],
 ]);
 ```

@@ -27,7 +27,7 @@ A key works only with its own mode: a test key never sees live orders.
 | `order_ref` | recommended | Your id of the order. While it is not paid, a new address continues the same order |
 | `location` | with several locations | Id from `locations()` |
 | `state` | with forms for several states | Two letters: `IL` |
-| `customer` | | `first_name`, `last_name`, `email`, `phone` (US), `date_of_birth` (`YYYY-MM-DD`, 18 or older) |
+| `customer` | | `first_name`, `last_name`, `email`, `phone` (US), `date_of_birth` (`YYYY-MM-DD`, 18 or older), `address`, `apt`, `city`, `zip`. What you send is filled in and closed for editing, the customer types the rest. The checks are those of the form: names and the city take letters, digits, spaces and `. ' -`; the zip takes letters, digits, spaces and `-` |
 
 The answer, `session`:
 
@@ -93,6 +93,10 @@ previous page. It returns `{"orders": [...], "has_more": false}`, newest first.
 | `onPaid` | `drweedy:paid` | Paid. The form is already closed, `event.detail` is the order |
 | `onFinish` | `drweedy:finish` | Finished, paid or not: also sent when your price is paid by you and not by the customer |
 | `onExpired` | `drweedy:expired` | The address is used up or older than 30 minutes |
+
+If your page has a fixed header, pass its height as `offsetTop` (a number, or a function that returns it): the form keeps
+its floating order card, its windows and its scrolling clear of the header. Without your own script, put it on the element:
+`<div data-drweedy-url="..." data-drweedy-offset-top="64"></div>`.
 
 The form takes the width of its container and sets its own height. If your site sends a `Content-Security-Policy`, allow
 `https://dr-weedy.com` in `frame-src` and `script-src`.

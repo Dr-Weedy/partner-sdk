@@ -61,7 +61,7 @@ class Client
      * One-time address of the form. It opens once, within 30 minutes: create it when the page is shown, do not store it.
      *
      * @param array $params customer_ref (required), order_ref, location, state, customer: [first_name, last_name, email,
-     *                      phone, date_of_birth]
+     *                      phone, date_of_birth, address, apt, city, zip]
      * @return array url, expires_at, mode, location, state, price, order_id
      */
     public function createSession(array $params): array
