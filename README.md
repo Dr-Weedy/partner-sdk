@@ -61,6 +61,9 @@ PHP, `webhook.php`:
 
 ```php
 $drWeedy->handleWebhook(function (array $event) {
+    if ($event['type'] === 'session.cancelled') {
+        return; // the customer stopped on the form: $event['session'], no order
+    }
     // save $event['order']['status'] for $event['order']['customer_ref']
 });
 ```
@@ -69,6 +72,9 @@ Node.js (in Express, add the route before `express.json()`):
 
 ```js
 app.post('/dr-weedy-webhook', drWeedy.webhookHandler(async (event) => {
+  if (event.type === 'session.cancelled') {
+    return; // the customer stopped on the form: event.session, no order
+  }
   // save event.order.status for event.order.customer_ref
 }));
 ```

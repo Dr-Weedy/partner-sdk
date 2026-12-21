@@ -4,11 +4,14 @@
 const http = require('http');
 const DrWeedy = require('../../node');
 
-// DR_WEEDY_URL is only for our own developers.
-const local = process.env.DR_WEEDY_URL ? { baseUrl: process.env.DR_WEEDY_URL, verifyTls: false } : {};
-const drWeedy = new DrWeedy(process.env.DR_WEEDY_KEY, local);
+const drWeedy = new DrWeedy(process.env.DR_WEEDY_KEY);
 
 const webhook = drWeedy.webhookHandler(async (event) => {
+  if (event.type === 'session.cancelled') {
+    // The customer stopped on the form, no order was made.
+    console.log(`${event.type}: ${event.session.customer_ref} left the form`);
+    return;
+  }
   // Save event.order.status for the customer event.order.customer_ref in your database.
   console.log(`${event.type}: ${event.order.id} is ${event.order.status}`);
 });
