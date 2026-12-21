@@ -15,7 +15,6 @@ money is a string with two decimals in US dollars.
 | Webhook now | `getWebhook()` | `getWebhook()` | `GET webhook/` |
 | Test the webhook | `testWebhook()` | `testWebhook()` | `POST webhook/test/` |
 | Disconnect it | `disconnectWebhook()` | `disconnectWebhook()` | `DELETE webhook/` |
-| Move a test order | `setTestStatus($id, $status)` | `setTestStatus(id, status)` | `POST orders/{id}/test-status/` |
 
 A key works only with its own shop and mode: it sees the orders of its shop only, and a test key never sees live
 orders. `locations()` lists that one shop.

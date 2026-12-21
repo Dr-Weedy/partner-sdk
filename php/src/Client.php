@@ -140,18 +140,6 @@ class Client
     }
 
     /**
-     * Test mode only: moves an order to another status, as our staff would.
-     *
-     * @param string $id ord_...
-     * @param string $status e.g. "approved"
-     * @return array the order
-     */
-    public function setTestStatus(string $id, string $status): array
-    {
-        return $this->request('POST', 'orders/' . rawurlencode($id) . '/test-status/', ['status' => $status])['order'];
-    }
-
-    /**
      * The whole webhook script: checks the signature, answers the connection test, passes the event to your function.
      * An exception in the function answers 500, and the event comes again later.
      *

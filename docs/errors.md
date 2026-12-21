@@ -74,9 +74,6 @@ The address does not take this HTTP method.
 #### order_not_found
 Your key has no order with this id. A test key does not see live orders, and the other way round.
 
-#### test_mode_only
-Only a test order can be moved by hand.
-
 ## The webhook
 
 #### webhook_not_found

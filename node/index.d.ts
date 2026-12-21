@@ -13,7 +13,6 @@ declare class DrWeedy {
   getWebhook(): Promise<DrWeedy.Webhook | null>;
   testWebhook(): Promise<{ ok: boolean; checks: { name: string; ok: boolean; message: string }[] }>;
   disconnectWebhook(): Promise<void>;
-  setTestStatus(id: string, status: DrWeedy.Status): Promise<DrWeedy.Order>;
   webhookHandler(handler: (event: DrWeedy.OrderEvent) => void | Promise<void>): (req: IncomingMessage, res: ServerResponse) => Promise<void>;
   parseWebhook(body: string | Buffer, signature: string): DrWeedy.OrderEvent | DrWeedy.TestEvent;
 }

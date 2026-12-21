@@ -115,11 +115,6 @@ class DrWeedy {
     await this.#request('DELETE', 'webhook/');
   }
 
-  /** Test mode only: moves an order to another status, as our staff would. */
-  async setTestStatus(id, status) {
-    return (await this.#request('POST', `orders/${encodeURIComponent(id)}/test-status/`, { status })).order;
-  }
-
   /**
    * The whole webhook route, for http.createServer and Express: checks the signature, answers the connection test,
    * passes the event to your function. An exception in the function answers 500, and the event comes again later.
