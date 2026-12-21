@@ -30,7 +30,7 @@ declare namespace DrWeedy {
     customer?: { first_name?: string; last_name?: string; email?: string; phone?: string; date_of_birth?: string };
   }
   interface Session {
-    url: string; expires_at: string; mode: Mode; location: number; state: string; price: string; order_id: string | null;
+    id: string; url: string; embed_url: string; expires_at: string; mode: Mode; location: number; state: string; price: string; order_id: string | null;
   }
   interface Order {
     id: string; mode: Mode; status: Status; paid: boolean; amount: string; currency: 'USD'; customer_ref: string;

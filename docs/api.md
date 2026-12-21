@@ -33,6 +33,7 @@ The answer, `session`:
 
 ```json
 {
+  "id": "ses_2091975d415e7eddbbf9",
   "url": "https://dr-weedy.com/...",
   "embed_url": "https://dr-weedy.com/partner/v1/embed.js?v=3f9c1a2b7d4e",
   "expires_at": "2026-12-17T18:30:00Z",
@@ -44,7 +45,8 @@ The answer, `session`:
 }
 ```
 
-`order_id` is set when the address continues an earlier order.
+`id` names the session in the journal of your account: search for it there. `order_id` is set when the address continues
+an earlier order.
 
 `embed_url` is the script that shows the form, with its current version in the address. Use it as it is, each time: the API
 version you have chosen stays, while our fixes of the script reach your customers at once — a new file gets a new address,
@@ -107,6 +109,15 @@ its floating order card, its windows and its scrolling clear of the header. With
 
 The form takes the width of its container and sets its own height. If your site sends a `Content-Security-Policy`, allow
 `https://dr-weedy.com` in `frame-src` and `script-src`.
+
+### Live debugging
+
+In your account, Developers → **Live debugging**, enter the address of your page with a test form and press
+**Open and watch**. Your page opens in a new tab, and the account tab shows as it happens what your server sent us and
+what we answered, the events of the form on your page, the webhooks with your answers, and what stopped the form: a site
+not in your list, your `Content-Security-Policy`, a block page. The script tells only the account tab that opened your
+page, so your customers see nothing, and it works only with a test key. A page with `Cross-Origin-Opener-Policy:
+same-origin` cuts the link with the tab that opened it: turn that header off while you debug.
 
 ## Requests without the SDK
 
