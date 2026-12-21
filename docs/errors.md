@@ -32,6 +32,10 @@ The clock of your server is off by more than 5 minutes. Turn on time synchroniza
 #### api_disabled
 API access is off for the key's shop or for your account. Contact Dr. Weedy.
 
+#### live_paused
+Live orders of the shop are paused in your account (Developers → the shop → Pause live orders). Show the customer that
+ordering is not available for now. Test orders work.
+
 ## The request
 
 #### invalid_json

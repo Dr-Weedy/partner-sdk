@@ -134,6 +134,14 @@ its floating order card, its windows and its scrolling clear of the header. With
 The form takes the width of its container and sets its own height. If your site sends a `Content-Security-Policy`, allow
 `https://dr-weedy.com` in `frame-src` and `script-src`.
 
+### Pausing live orders
+
+In your account, Developers → the shop → **Pause live orders** stops live orders at once: a new live session is refused
+with `live_paused`, and a customer with a form already open sees a window that ordering is not available, with Cancel
+and our support. No order and no payment can be made then; Cancel sends `session.cancelled` or
+`order.payment_declined` as usual. Orders already made go on: statuses, webhooks, the recommendation. Test orders are not
+touched. The same window shows when the key that made the form is revoked. `ping()` tells `live_paused`.
+
 ### Live debugging
 
 In your account, Developers → **Live debugging**, enter the address of your page with a test form and press
