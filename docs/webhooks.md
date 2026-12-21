@@ -41,14 +41,15 @@ An order does not have to go through all of them. We may add statuses: do not fa
 
 - Answer `2xx` within 10 seconds. Do long work later.
 - Any other answer, and we repeat after 1 minute, 5 minutes, 30 minutes, 2 hours and 24 hours. After that use
-  `getOrder()`.
+  `getOrder()`. Once your handler is fixed, **Send again** in the journal of your account sends a failed or waiting
+  event at once.
 - The events of one order come one after another: the next one waits until the previous one is accepted.
 - The same event may come twice. Remember `id`, or save the status in a way that a repeat does no harm.
 - The address must be `https://`, on the standard port, with a valid certificate. Redirects are not followed.
 
 ## The connection test
 
-**Test and save** in your account, `connectWebhook()` and `testWebhook()` do the same:
+**Test and save** and **Send a test** in your account, `connectWebhook()` and `testWebhook()` do the same:
 
 1. we send a signed `webhook.test` with a random `challenge`;
 2. your address answers `200` with `{"challenge": "<the same value>"}`;

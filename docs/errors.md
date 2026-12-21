@@ -21,7 +21,9 @@ There is no such key. Check that you copied it whole.
 The key is revoked. Create a new one in Developers.
 
 #### invalid_signature
-The secret part of the key is wrong, or the request was changed on its way. Without the SDK, check the
+The secret part of the key is wrong, or the request was changed on its way. `details.signed` is the string we signed
+for your request: compare it with the string your code signs. A different body hash at the end means the body sent is
+not the body signed (sign the exact bytes you send). Without the SDK, check the
 [signature](api.md#requests-without-the-sdk): the path includes the query string and the last slash.
 
 #### timestamp_out_of_range
