@@ -27,6 +27,9 @@ orders. `locations()` lists that one shop.
 | `order_ref` | recommended | Your id of the order. While it is not paid, a new address continues the same order |
 | `location` | optional | The shop is that of the key. If you pass it, it must be the key's shop |
 | `state` | with forms for several states | Two letters: `IL` |
+| `success_url` | optional | Your page for the customer after the payment |
+| `cancel_url` | optional | Your page after the customer stopped on the form: no order is made |
+| `payment_cancel_url` | optional | Your page after the customer left the payment page without paying: the order is kept unpaid |
 | `customer` | | `first_name`, `last_name`, `email`, `phone` (US), `date_of_birth` (`YYYY-MM-DD`, 18 or older), `address`, `apt`, `city`, `zip`. What you send is filled in and closed for editing, the customer types the rest. The checks are those of the form: names and the city take letters, digits, spaces and `. ' -`; the zip takes letters, digits, spaces and `-` |
 
 The answer, `session`:
@@ -101,7 +104,18 @@ to the page:
 | `onPaid` | `drweedy:paid` | Paid. The form is already closed, `event.detail` is the order |
 | `onFinish` | `drweedy:finish` | Finished, paid or not: also sent when your price is paid by you and not by the customer |
 | `onExpired` | `drweedy:expired` | The address is used up or older than 30 minutes |
+| `onCancel` | `drweedy:cancel` | The customer pressed Cancel. `stage: 'form'` — no order is made, `session` names it; `stage: 'payment'` — the order is kept unpaid and may be paid later from our email. The form is already closed |
 | `onError` | `drweedy:error` | The form has not answered for 20 seconds, `{reason: 'no_answer'}`: the browser or a blocker did not let it in, or your site is not in your list of domains. Show the customer another way to order. We are told about it too |
+
+### Back to your pages
+
+The form has a **Cancel** button by the button of every step, and the payment page a **Don’t pay now** button by the
+payment one. With `success_url`, `cancel_url` and `payment_cancel_url` in the session, the script sends the whole page
+there by itself; without them, use the events. The addresses must be on the sites of the shop.
+
+Your server learns first: `order.paid`, `session.cancelled` and `order.payment_declined` are sent to your webhook before
+the form closes (we wait up to 10 seconds for your answer). When the customer reaches your page, your order already has its
+state.
 
 If your page has a fixed header, pass its height as `offsetTop` (a number, or a function that returns it): the form keeps
 its floating order card, its windows and its scrolling clear of the header. Without your own script, put it on the element:

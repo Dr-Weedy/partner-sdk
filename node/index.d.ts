@@ -13,8 +13,8 @@ declare class DrWeedy {
   getWebhook(): Promise<DrWeedy.Webhook | null>;
   testWebhook(): Promise<{ ok: boolean; checks: { name: string; ok: boolean; message: string }[] }>;
   disconnectWebhook(): Promise<void>;
-  webhookHandler(handler: (event: DrWeedy.OrderEvent) => void | Promise<void>): (req: IncomingMessage, res: ServerResponse) => Promise<void>;
-  parseWebhook(body: string | Buffer, signature: string): DrWeedy.OrderEvent | DrWeedy.TestEvent;
+  webhookHandler(handler: (event: DrWeedy.OrderEvent | DrWeedy.SessionEvent) => void | Promise<void>): (req: IncomingMessage, res: ServerResponse) => Promise<void>;
+  parseWebhook(body: string | Buffer, signature: string): DrWeedy.OrderEvent | DrWeedy.SessionEvent | DrWeedy.TestEvent;
 }
 
 declare namespace DrWeedy {
@@ -27,6 +27,10 @@ declare namespace DrWeedy {
     location?: number | string;
     state?: string;
     customer?: { first_name?: string; last_name?: string; email?: string; phone?: string; date_of_birth?: string };
+    /** Your pages the customer goes to: after the payment, after a cancel on the form, after leaving the payment. */
+    success_url?: string;
+    cancel_url?: string;
+    payment_cancel_url?: string;
   }
   interface Session {
     id: string; url: string; embed_url: string; expires_at: string; mode: Mode; location: number; state: string; price: string; order_id: string | null;
@@ -40,8 +44,12 @@ declare namespace DrWeedy {
   }
   interface Webhook { url: string; verified_at: string; last_error: string | null }
   interface OrderEvent {
-    id: string; type: 'order.created' | 'order.paid' | 'order.status_changed'; mode: Mode; created_at: string;
+    id: string; type: 'order.created' | 'order.paid' | 'order.status_changed' | 'order.payment_declined'; mode: Mode; created_at: string;
     order: Order; previous_status?: Status;
+  }
+  interface SessionEvent {
+    id: string; type: 'session.cancelled'; mode: Mode; created_at: string;
+    session: { id: string; customer_ref: string; order_ref: string | null; location: number };
   }
   interface TestEvent { id: string; type: 'webhook.test'; mode: Mode; created_at: string; challenge: string }
 

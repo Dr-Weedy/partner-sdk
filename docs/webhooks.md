@@ -14,13 +14,16 @@ address for each mode, signed with the keys of that shop.
 }
 ```
 
-`order` is the whole [order](api.md#order).
+`order` is the whole [order](api.md#order). `order.paid`, `order.payment_declined` and `session.cancelled` are sent at once,
+before the form closes and sends the customer to your page.
 
 | Event | When |
 |---|---|
 | `order.created` | The customer has filled in the form |
 | `order.paid` | The payment is received |
 | `order.status_changed` | Any other change of the status |
+| `order.payment_declined` | The customer left the payment page without paying. The order is kept, `awaiting_payment`: it may still be paid later from our email, then `order.paid` comes |
+| `session.cancelled` | The customer stopped on the form: no order is made. Instead of `order` it has `session`: `id`, `customer_ref`, `order_ref`, `location` |
 | `webhook.test` | The connection test. The SDK answers it, your function is not called |
 
 ## Statuses

@@ -93,6 +93,9 @@ $drWeedy->embed([
     'customer_ref' => 'user-42',
     'order_ref'    => 'cart-1001',   // your order id: reopening the page continues the same order
     'state'        => 'IL',          // needed when the shop has forms for several states
+    'success_url'  => 'https://shop.example.com/order/done',      // your pages the customer comes back to
+    'cancel_url'   => 'https://shop.example.com/order/cancelled',
+    'payment_cancel_url' => 'https://shop.example.com/order/unpaid',
     'customer'     => [              // filled in and closed for editing; send what you have
         'first_name'    => 'Emily',
         'last_name'     => 'Carter',
