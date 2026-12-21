@@ -30,7 +30,7 @@ not the body signed (sign the exact bytes you send). Without the SDK, check the
 The clock of your server is off by more than 5 minutes. Turn on time synchronization.
 
 #### api_disabled
-API access is off for your account. Contact Dr. Weedy.
+API access is off for the key's shop or for your account. Contact Dr. Weedy.
 
 ## The request
 
@@ -41,19 +41,17 @@ The body is not a JSON object.
 A required field is empty, see `field`.
 
 #### invalid_field
-A field has a wrong value, see `field` and the message.
-
-#### location_required
-Your account has several locations. Pass `location`; `details.locations` lists them.
+A field has a wrong value, see `field` and the message. A `location` of another shop is refused: `details.location` is
+the shop of the key, and each shop has its own keys.
 
 #### state_required
-The location has forms for several states. Pass `state`; `details.states` lists them.
+The shop has forms for several states. Pass `state`; `details.states` lists them.
 
 #### form_not_found
-Your locations have no order form yet. Contact Dr. Weedy.
+The shop has no order form yet. Contact Dr. Weedy.
 
 #### domain_required
-Add the domain of your site in Developers.
+The shop has no site yet. Dr. Weedy adds it from the shop's profile: contact us.
 
 #### webhook_required
 A live form needs a connected live webhook, or you would not learn about the payment.

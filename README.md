@@ -16,8 +16,11 @@ PHP 7.4+ and Node.js 16.17+, no dependencies.
 
 ### 1. Get a key
 
-In your Dr. Weedy master account open **Developers**, create a **test key** and add the domain of your site. Keep the key on
-the server, for example in the `DR_WEEDY_KEY` environment variable. A test key makes no real orders and charges no cards.
+In your Dr. Weedy master account open **Developers**, choose the shop and create a **test key**. Each shop has its own
+keys, sites and webhook: a shop's key makes orders of that shop only, and they are reported to its webhook. The sites
+where the form opens come from the shop's profile at Dr. Weedy; ask us to add another domain, such as a staging one.
+Keep the key on the server, for example in the `DR_WEEDY_KEY` environment variable. A test key makes no real orders and
+charges no cards.
 
 ### 2. Install
 
@@ -87,8 +90,7 @@ live key, put it in place of the test one and connect the webhook for the live m
 $drWeedy->embed([
     'customer_ref' => 'user-42',
     'order_ref'    => 'cart-1001',   // your order id: reopening the page continues the same order
-    'location'     => 54729,         // needed when your account has several locations
-    'state'        => 'IL',          // needed when the location has forms for several states
+    'state'        => 'IL',          // needed when the shop has forms for several states
     'customer'     => [              // filled in and closed for editing; send what you have
         'first_name'    => 'Emily',
         'last_name'     => 'Carter',

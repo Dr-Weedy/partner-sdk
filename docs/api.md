@@ -9,15 +9,16 @@ money is a string with two decimals in US dollars.
 | Form address | `createSession($params)` | `createSession(params)` | `POST sessions/` |
 | One order | `getOrder($id)` | `getOrder(id)` | `GET orders/{id}/` |
 | Orders | `findOrders($filter)` | `findOrders(filter)` | `GET orders/` |
-| Locations, states, prices | `locations()` | `locations()` | `GET locations/` |
-| Check the key | `ping()` | `ping()` | `GET ping/` |
+| The shop: states, prices | `locations()` | `locations()` | `GET locations/` |
+| Check the key, its shop and sites | `ping()` | `ping()` | `GET ping/` |
 | Connect a webhook | `connectWebhook($url)` | `connectWebhook(url)` | `PUT webhook/` |
 | Webhook now | `getWebhook()` | `getWebhook()` | `GET webhook/` |
 | Test the webhook | `testWebhook()` | `testWebhook()` | `POST webhook/test/` |
 | Disconnect it | `disconnectWebhook()` | `disconnectWebhook()` | `DELETE webhook/` |
 | Move a test order | `setTestStatus($id, $status)` | `setTestStatus(id, status)` | `POST orders/{id}/test-status/` |
 
-A key works only with its own mode: a test key never sees live orders.
+A key works only with its own shop and mode: it sees the orders of its shop only, and a test key never sees live
+orders. `locations()` lists that one shop.
 
 ## Form address
 
@@ -25,7 +26,7 @@ A key works only with its own mode: a test key never sees live orders.
 |---|---|---|
 | `customer_ref` | required | Your id of the customer, up to 100 characters without spaces |
 | `order_ref` | recommended | Your id of the order. While it is not paid, a new address continues the same order |
-| `location` | with several locations | Id from `locations()` |
+| `location` | optional | The shop is that of the key. If you pass it, it must be the key's shop |
 | `state` | with forms for several states | Two letters: `IL` |
 | `customer` | | `first_name`, `last_name`, `email`, `phone` (US), `date_of_birth` (`YYYY-MM-DD`, 18 or older), `address`, `apt`, `city`, `zip`. What you send is filled in and closed for editing, the customer types the rest. The checks are those of the form: names and the city take letters, digits, spaces and `. ' -`; the zip takes letters, digits, spaces and `-` |
 

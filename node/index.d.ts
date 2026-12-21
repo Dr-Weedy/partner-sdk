@@ -8,7 +8,7 @@ declare class DrWeedy {
   getOrder(id: string): Promise<DrWeedy.Order>;
   findOrders(filter?: { customer_ref?: string; order_ref?: string; limit?: number; after?: string }): Promise<{ orders: DrWeedy.Order[]; has_more: boolean }>;
   locations(): Promise<DrWeedy.Location[]>;
-  ping(): Promise<{ ok: true; mode: DrWeedy.Mode; partner: string; domains: string[]; webhook: DrWeedy.Webhook | null }>;
+  ping(): Promise<{ ok: true; mode: DrWeedy.Mode; partner: string; shop: { id: number; name: string }; domains: string[]; webhook: DrWeedy.Webhook | null }>;
   connectWebhook(url: string): Promise<DrWeedy.Webhook>;
   getWebhook(): Promise<DrWeedy.Webhook | null>;
   testWebhook(): Promise<{ ok: boolean; checks: { name: string; ok: boolean; message: string }[] }>;

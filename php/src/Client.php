@@ -98,7 +98,7 @@ class Client
     /**
      * Checks the key and the settings of the account.
      *
-     * @return array ok, mode, partner, domains, webhook
+     * @return array ok, mode, partner, shop (id, name), domains, webhook
      */
     public function ping(): array
     {

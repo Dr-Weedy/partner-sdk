@@ -1,6 +1,7 @@
 # Webhooks
 
-We send a `POST` with JSON to your address when something happens to an order.
+We send a `POST` with JSON to the address of the order's shop when something happens to an order. Each shop has its own
+address for each mode, signed with the keys of that shop.
 
 ```json
 {
