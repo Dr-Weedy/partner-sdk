@@ -74,6 +74,12 @@ The address does not take this HTTP method.
 #### order_not_found
 Your key has no order with this id. A test key does not see live orders, and the other way round.
 
+#### recommendation_not_available
+The letter of this order cannot be given yet: wait for `order.recommendation_ready`. Only California orders have it.
+
+#### recommendation_expired
+The recommendation of this order has expired and is no longer given.
+
 ## The webhook
 
 #### webhook_not_found

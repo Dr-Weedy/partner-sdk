@@ -140,6 +140,18 @@ class Client
     }
 
     /**
+     * The recommendation letter (PDF) of a California order of yours, once order.recommendation_ready has come and until
+     * it expires. A test order gives a sample.
+     *
+     * @param string $id ord_...
+     * @return string the bytes of the PDF
+     */
+    public function getRecommendation(string $id): string
+    {
+        return $this->request('GET', 'orders/' . rawurlencode($id) . '/recommendation/', null, true)['content'];
+    }
+
+    /**
      * The whole webhook script: checks the signature, answers the connection test, passes the event to your function.
      * An exception in the function answers 500, and the event comes again later.
      *
@@ -235,7 +247,7 @@ class Client
      * @param array|null $data
      * @return array
      */
-    private function request(string $method, string $path, ?array $data = null): array
+    private function request(string $method, string $path, ?array $data = null, bool $file = false): array
     {
         $uri = '/partner/v1/' . $path;
         $body = $data === null ? '' : json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
@@ -249,7 +261,7 @@ class Client
         {
             $time = time();
             $headers = [
-                'Accept: application/json',
+                $file ? 'Accept: application/pdf, application/json' : 'Accept: application/json',
                 'Content-Type: application/json',
                 'DrWeedy-Key: ' . $this->keyId,
                 'DrWeedy-Timestamp: ' . $time,
@@ -289,6 +301,10 @@ class Client
             $status = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
             $networkError = $answer === false ? curl_error($ch) : '';
 
+            if ($file && $status >= 200 && $status < 300 && is_string($answer))
+            {
+                return ['content' => $answer];
+            }
             $result = is_string($answer) ? json_decode($answer, true) : null;
             if ($status >= 200 && $status < 300 && is_array($result))
             {

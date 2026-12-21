@@ -194,7 +194,17 @@ class DrWeedy {
    * Signs and sends a request; repeats it when the network or the server fails for a moment. A repeated POST carries the
    * same Idempotency-Key, so nothing is created twice.
    */
-  async #request(method, path, data) {
+  /**
+   * The recommendation letter (PDF) of a California order of yours, once order.recommendation_ready has come and until
+   * it expires. A test order gives a sample.
+   * @param {string} id ord_...
+   * @returns {Promise<Buffer>}
+   */
+  async getRecommendation(id) {
+    return this.#request('GET', `orders/${encodeURIComponent(id)}/recommendation/`, undefined, true);
+  }
+
+  async #request(method, path, data, file = false) {
     const uri = `/partner/v1/${path}`;
     const body = data === undefined ? '' : JSON.stringify(data);
     const idempotencyKey = crypto.randomBytes(16).toString('hex');
@@ -203,7 +213,7 @@ class DrWeedy {
       const time = Math.floor(Date.now() / 1000);
       const bodyHash = crypto.createHash('sha256').update(body).digest('hex');
       const headers = {
-        Accept: 'application/json',
+        Accept: file ? 'application/pdf, application/json' : 'application/json',
         'Content-Type': 'application/json',
         'Content-Length': Buffer.byteLength(body),
         'DrWeedy-Key': this.keyId,
@@ -218,6 +228,9 @@ class DrWeedy {
       // Connecting a webhook waits for our two calls to your server.
       const timeout = path.startsWith('webhook') ? Math.max(this.timeout, 30000) : this.timeout;
       const answer = await send(this.baseUrl + uri, { method, headers, timeout, rejectUnauthorized: this.verifyTls }, body);
+      if (file && answer.status >= 200 && answer.status < 300) {
+        return answer.raw;
+      }
       let result = null;
       try {
         result = JSON.parse(answer.body);
@@ -247,6 +260,7 @@ function send(url, options, body) {
       response.on('error', failed);
       response.on('end', () => resolve({
         status: response.statusCode,
+        raw: Buffer.concat(chunks),
         body: Buffer.concat(chunks).toString('utf8'),
         retryAfter: Number(response.headers['retry-after']) || 0,
       }));

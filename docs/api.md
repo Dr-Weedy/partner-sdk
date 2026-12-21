@@ -8,6 +8,7 @@ money is a string with two decimals in US dollars.
 | Form, ready HTML | `embed($params)` | `embed(params)` | — |
 | Form address | `createSession($params)` | `createSession(params)` | `POST sessions/` |
 | One order | `getOrder($id)` | `getOrder(id)` | `GET orders/{id}/` |
+| Recommendation letter (PDF) | `getRecommendation($id)` | `getRecommendation(id)` | `GET orders/{id}/recommendation/` |
 | Orders | `findOrders($filter)` | `findOrders(filter)` | `GET orders/` |
 | The shop: states, prices | `locations()` | `locations()` | `GET locations/` |
 | Check the key, its shop and sites | `ping()` | `ping()` | `GET ping/` |
@@ -70,11 +71,20 @@ so no browser keeps the old one.
   "location": 54729,
   "created_at": "2026-12-17T18:14:29Z",
   "paid_at": "2026-12-17T18:16:02Z",
+  "recommendation_ready_at": null,
   "updated_at": "2026-12-17T18:20:11Z"
 }
 ```
 
-The [statuses](webhooks.md#statuses) are the same as in the webhooks. Medical data and the doctor's reasons are never shared.
+The [statuses](webhooks.md#statuses) are the same as in the webhooks. The doctor's reasons and the medical answers of the
+form are never shared.
+
+### Recommendation letter
+
+California orders get a recommendation letter. When the email with it has gone to the customer of a paid order, we send
+`order.recommendation_ready` and set `recommendation_ready_at`; from then on `getRecommendation($id)` returns the PDF, so
+your customer can download it from your site. Only your shop's own orders made through the API; the letter is not given
+after it expires (`recommendation_expired`). A test order of a California form gets a sample PDF once it is paid.
 
 `findOrders` takes `customer_ref`, `order_ref`, `limit` (20 by default, up to 100) and `after`: the id of the last order of the
 previous page. It returns `{"orders": [...], "has_more": false}`, newest first.

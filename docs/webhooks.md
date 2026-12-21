@@ -22,6 +22,7 @@ before the form closes and sends the customer to your page.
 | `order.created` | The customer has filled in the form |
 | `order.paid` | The payment is received |
 | `order.status_changed` | Any other change of the status |
+| `order.recommendation_ready` | California: the recommendation letter is with the customer and may be downloaded, see [the letter](api.md#recommendation-letter) |
 | `order.payment_declined` | The customer left the payment page without paying. The order is kept, `awaiting_payment`: it may still be paid later from our email, then `order.paid` comes |
 | `session.cancelled` | The customer stopped on the form: no order is made. Instead of `order` it has `session`: `id`, `customer_ref`, `order_ref`, `location` |
 | `webhook.test` | The connection test. The SDK answers it, your function is not called |
