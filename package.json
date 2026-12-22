@@ -1,6 +1,6 @@
 {
   "name": "@dr-weedy/partner-sdk",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Dr. Weedy Partner API: the medical card order form on your site, orders and webhooks",
   "license": "MIT",
   "homepage": "https://github.com/Dr-Weedy/partner-sdk",
