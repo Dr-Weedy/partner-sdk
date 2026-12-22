@@ -1,0 +1,37 @@
+# Publishes the Node.js package to npm when a version tag is pushed. npm trusts this workflow (trusted publishing):
+# no npm token is kept anywhere, and the package gets a provenance statement that ties it to this repository.
+# Packagist takes the same tag by itself.
+name: Publish to npm
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      # Trusted publishing needs npm 11.5.1 or newer.
+      - run: npm install -g npm@11
+
+      - name: The tag matches the versions in the code
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          test "$(node -p "require('./package.json').version")" = "$version"
+          grep -q "const VERSION = '$version';" node/index.js
+          grep -q "public const VERSION = '$version';" php/src/Client.php
+
+      - run: npm test
+      - run: php php/tests/run.php
+
+      - run: npm publish
