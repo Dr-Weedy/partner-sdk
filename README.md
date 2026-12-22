@@ -12,6 +12,8 @@ PHP 7.4+ and Node.js 16.17+, no dependencies.
 3. The form closes itself. Your page gets the `drweedy:paid` event, your server gets the `order.paid` webhook.
 4. A doctor reviews the application. Every new status comes to the webhook.
 
+The form comes in the Dr. Weedy design. We can also make it in the design of your site: write to our support.
+
 ## Quick start
 
 ### 1. Get a key
