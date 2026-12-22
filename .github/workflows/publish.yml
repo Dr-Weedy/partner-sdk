@@ -1,7 +1,8 @@
-# Publishes the Node.js package to npm when a version tag is pushed. npm trusts this workflow (trusted publishing):
-# no npm token is kept anywhere, and the package gets a provenance statement that ties it to this repository.
+# Stages the Node.js package on npm when a version tag is pushed. npm trusts this workflow (trusted publishing): no npm
+# token is kept anywhere, and the package gets a provenance statement that ties it to this repository. The staged version
+# goes out only when the owner of the npm account approves it, so access to GitHub alone cannot release a package.
 # Packagist takes the same tag by itself.
-name: Publish to npm
+name: Stage on npm
 
 on:
   push:
@@ -34,4 +35,4 @@ jobs:
       - run: npm test
       - run: php php/tests/run.php
 
-      - run: npm publish
+      - run: npm stage publish
